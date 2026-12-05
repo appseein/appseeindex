@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>Message Karuthu</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5fb;--card:#fff;--line:#e4e8f3;--text:#111827;--muted:#64748b;--accent:#5b5bf0;--soft:#eef0ff;--danger:#dc2626;--font:'Plus Jakarta Sans',sans-serif}
+html[data-theme=dark]{color-scheme:dark;--bg:#080b14;--card:#121727;--line:#272f4a;--text:#eef1fb;--muted:#aab2cc;--accent:#8b8bff;--soft:#1f2547;--danger:#f87171}
+body.ta{--font:'Noto Sans Tamil',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.55 var(--font);padding:0 12px 32px}
+a{color:var(--accent);text-decoration:none}
+header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:680px;height:58px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.04em}
+.bar-actions{display:flex;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer}
+.quiet{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:var(--card);color:var(--text);font-weight:700}
+main{max-width:680px;margin:20px auto}
+.panel{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px -22px #0b122855;margin-bottom:14px}
+h1{font-size:23px;line-height:1.3;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.usage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:13px;background:var(--soft);font-size:12px;font-weight:700;margin-bottom:12px}
+.usage.frozen{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--card))}
+textarea{display:block;width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--bg);color:var(--text);font:inherit;outline:none}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.compose-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+.hint{font-size:11px;color:var(--muted)}
+.primary{border:0;border-radius:12px;padding:10px 16px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff;font-weight:800}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.message{padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);margin:10px 0}
+.message.from-admin{border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--soft)}
+.message-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-bottom:6px}
+.message-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.message-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.message-actions button{border:0;background:none;color:var(--accent);font-size:12px;font-weight:700;padding:4px}
+.message-actions .delete{color:var(--danger)}
+.empty,.status{padding:14px;color:var(--muted);text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:5;max-width:90%;padding:11px 16px;border-radius:14px;background:var(--text);color:var(--bg);font-weight:700}
+#dialog,#confirmDialog{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:#0008}
+#dialog[hidden]{display:none}
+.dialog-card{width:100%;max-width:420px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.dialog-card h2{margin:0 0 8px;font-size:17px}
+.dialog-card textarea{min-height:120px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+@media(max-width:480px){main{margin-top:12px}.panel{padding:16px;border-radius:17px}h1{font-size:20px}.compose-foot{align-items:flex-end}}
+</style>
+<script>
+(function(){var theme='light';try{theme=localStorage.getItem('kth')||'light'}catch(e){}document.documentElement.dataset.theme=theme})();
+</script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html">Karuthu</a><div class="bar-actions"><button class="quiet" id="language"></button><a class="quiet" id="back" href="index.html"></a></div></div></header>
+<main>
+<section class="panel">
+<h1 id="title"></h1><p class="sub" id="intro"></p>
+<div class="usage" id="usage"><span id="usageText"></span><span id="usageCount"></span></div>
+<textarea id="draft" maxlength="1000"></textarea>
+<div class="compose-foot"><span class="hint" id="charCount">0 / 1000</span><button class="primary" id="send" type="button" disabled></button></div>
+<p class="status" id="status" role="status"></p>
+</section>
+<section class="panel"><h2 id="threadTitle"></h2><div id="messages"><p class="empty" id="loading"></p></div></section>
+<p class="status"><a href="childsafe.html">Child Safety Standards / குழந்தைப் பாதுகாப்புத் தரநிலைகள்</a></p>
+</main>
+<div id="dialog" hidden><section class="dialog-card" role="dialog" aria-modal="true"><h2 id="dialogTitle"></h2><textarea id="editText" maxlength="1000"></textarea><div class="dialog-actions"><button class="quiet" id="dialogCancel" type="button"></button><button class="primary" id="dialogSave" type="button"></button></div></section></div>
+<div id="toast" hidden></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,query,orderBy,onSnapshot,runTransaction,serverTimestamp,updateDoc,deleteDoc,setDoc} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+const ADMINS=['appseeit@gmail.com','appseeapps@gmail.com'],MAX_MESSAGES=3,MAX_LENGTH=1000;
+const app=initializeApp({apiKey:"AIzaSyBYGv55Svm4QkMuf5OI4ZxCRuT9wYBvIoM",authDomain:"tonoterapp.firebaseapp.com",projectId:"tonoterapp",storageBucket:"tonoterapp.firebasestorage.app",messagingSenderId:"807927098230",appId:"1:807927098230:web:7535770add14de8300e857",measurementId:"G-S6DCSG065E"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let lang=localStorage.lang==='ta'?'ta':'en',user,threadRef,threadData={sentInCycle:0,cycle:1,frozen:false},unsubThread,unsubMessages,sending=false;
+const text={
+en:{title:'Send us a message',intro:'Only you and the Karuthu admin can see this private conversation. You can send up to 3 messages before an admin needs to reopen it.',thread:'Your conversation',placeholder:'Write your question or message…',send:'Send message',sent:'Sent',sending:'Sending…',empty:'Your messages and admin replies will appear here.',loading:'Loading your private conversation…',remaining:'Messages used in this round',frozen:'Sending is paused. The admin can reopen your message thread.',limit:'You have used all 3 messages. Wait for the admin to reopen this thread.',sendError:'Could not send. Please try again.',edit:'Edit',delete:'Delete',save:'Save',cancel:'Cancel',deleteTitle:'Delete this message?',editTitle:'Edit your message',deleteError:'Could not update this message.',deleted:'Message deleted.',updated:'Message updated.',adminReply:'Karuthu admin',yourMessage:'You',back:'Home',failed:'Could not load messages.'},
+ta:{title:'எங்களுக்கு செய்தி அனுப்புங்கள்',intro:'இந்த தனிப்பட்ட உரையாடலை நீங்களும் கருத்து நிர்வாகியும் மட்டுமே பார்க்க முடியும். நிர்வாகி மீண்டும் திறக்கும் வரை அதிகபட்சம் 3 செய்திகளை அனுப்பலாம்.',thread:'உங்கள் உரையாடல்',placeholder:'உங்கள் கேள்வி அல்லது செய்தியை எழுதுங்கள்…',send:'செய்தி அனுப்பு',sent:'அனுப்பப்பட்டது',sending:'அனுப்புகிறது…',empty:'உங்கள் செய்திகளும் நிர்வாகியின் பதில்களும் இங்கே தெரியும்.',loading:'உங்கள் தனிப்பட்ட உரையாடல் ஏற்றப்படுகிறது…',remaining:'இந்த சுற்றில் அனுப்பியவை',frozen:'செய்தி அனுப்புவது தற்காலிகமாக நிறுத்தப்பட்டுள்ளது. நிர்வாகி மீண்டும் திறக்கலாம்.',limit:'3 செய்திகளையும் அனுப்பிவிட்டீர்கள். நிர்வாகி மீண்டும் திறக்கும் வரை காத்திருக்கவும்.',sendError:'அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',edit:'திருத்து',delete:'நீக்கு',save:'சேமி',cancel:'ரத்து',deleteTitle:'இந்தச் செய்தியை நீக்கவா?',editTitle:'உங்கள் செய்தியைத் திருத்தவும்',deleteError:'செய்தியை மாற்ற முடியவில்லை.',deleted:'செய்தி நீக்கப்பட்டது.',updated:'செய்தி மாற்றப்பட்டது.',adminReply:'கருத்து நிர்வாகி',yourMessage:'நீங்கள்',back:'முகப்பு',failed:'செய்திகளை ஏற்ற முடியவில்லை.'}
+};
+const t=key=>text[lang][key]||key;
+const toast=message=>{$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>{$('toast').hidden=true},3200)};
+function applyLanguage(){document.body.classList.toggle('ta',lang==='ta');document.documentElement.lang=lang;$('title').textContent=t('title');$('intro').textContent=t('intro');$('threadTitle').textContent=t('thread');$('draft').placeholder=t('placeholder');$('send').textContent=t('send');$('back').textContent=t('back');$('language').textContent=lang==='ta'?'EN':'தமிழ்';$('loading').textContent=t('loading');$('dialogTitle').textContent=t(editingId?'editTitle':'deleteTitle');$('dialogCancel').textContent=t('cancel');$('dialogSave').textContent=t('save')}
+$('language').onclick=()=>{lang=lang==='ta'?'en':'ta';localStorage.lang=lang;applyLanguage();renderMessages(lastMessages)};
+$('draft').addEventListener('input',()=>{$('charCount').textContent=$('draft').value.length+' / '+MAX_LENGTH});
+$('send').onclick=sendMessage;
+let lastMessages=[];
+function renderState(){
+const used=Number(threadData.sentInCycle)||0,blocked=threadData.frozen===true||used>=MAX_MESSAGES;
+$('usageText').textContent=blocked?t('frozen'):t('remaining');
+$('usageCount').textContent=used+' / '+MAX_MESSAGES;
+$('usage').classList.toggle('frozen',blocked);
+$('draft').disabled=blocked||sending;$('send').disabled=blocked||sending;
+$('send').textContent=sending?t('sending'):t('send');
+}
+function formatTime(value){if(!value||typeof value.toDate!=='function')return'';return value.toDate().toLocaleString(lang==='ta'?'ta-IN':'en-US',{dateStyle:'medium',timeStyle:'short'})}
+function renderMessages(messages){
+lastMessages=messages;const root=$('messages');root.replaceChildren();
+if(!messages.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=t('empty');root.append(empty);return}
+messages.forEach(message=>{
+const item=document.createElement('article');item.className='message'+(message.senderRole==='admin'?' from-admin':'');
+const meta=document.createElement('div');meta.className='message-meta';const sender=document.createElement('strong');sender.textContent=message.senderRole==='admin'?t('adminReply'):t('yourMessage');const time=document.createElement('time');time.textContent=formatTime(message.editedAt||message.createdAt);meta.append(sender,time);
+const body=document.createElement('div');body.className='message-text';body.textContent=message.text||'';item.append(meta,body);
+if(message.senderRole==='user'&&message.senderUid===user.uid){const actions=document.createElement('div');actions.className='message-actions';const edit=document.createElement('button');edit.type='button';edit.textContent=t('edit');edit.onclick=()=>openEditor(message);const remove=document.createElement('button');remove.type='button';remove.className='delete';remove.textContent=t('delete');remove.onclick=()=>deleteMessage(message.id);actions.append(edit,remove);item.append(actions)}
+root.append(item)
+})
+}
+function showStatus(message,isError){$('status').textContent=message||'';$('status').style.color=isError?'var(--danger)':''}
+async function ensureThread(){
+const snap=await getDoc(threadRef);if(snap.exists())return;
+const profile=await getDoc(doc(db,'users',user.uid));
+if(!profile.exists()||!profile.data().username)throw new Error('User profile is missing');
+try{
+await setDoc(threadRef,{uid:user.uid,username:profile.data().username,email:user.email||'',sentInCycle:0,cycle:1,frozen:false,lastMessageId:'',createdAt:serverTimestamp(),lastMessageAt:serverTimestamp()})
+}catch(error){const latest=await getDoc(threadRef);if(!latest.exists())throw error}
+}
+async function sendMessage(){
+const messageText=$('draft').value.trim();if(!messageText||sending)return;
+sending=true;renderState();showStatus('');
+try{
+await ensureThread();
+const messageRef=doc(collection(db,'feedbackThreads',user.uid,'messages'));
+await runTransaction(db,async transaction=>{
+const snapshot=await transaction.get(threadRef);if(!snapshot.exists())throw new Error('Message thread is not ready');
+const data=snapshot.data(),used=Number(data.sentInCycle)||0;
+if(data.frozen===true||used>=MAX_MESSAGES)throw new Error('feedback-limit-reached');
+const next=used+1;
+transaction.update(threadRef,{sentInCycle:next,frozen:next>=MAX_MESSAGES,lastMessageId:messageRef.id,lastMessageAt:serverTimestamp()});
+transaction.set(messageRef,{senderUid:user.uid,senderRole:'user',text:messageText,cycle:Number(data.cycle)||1,createdAt:serverTimestamp()})
+});
+$('draft').value='';$('charCount').textContent='0 / '+MAX_LENGTH;showStatus(t('sent'))
+}catch(error){console.error(error);showStatus(error.message==='feedback-limit-reached'?t('limit'):t('sendError'),true)}
+finally{sending=false;renderState()}
+}
+let editingId=null;
+function openEditor(message){
+editingId=message.id;$('dialogTitle').textContent=t('editTitle');$('editText').value=message.text||'';$('dialog').hidden=false;$('editText').focus()
+}
+$('dialogCancel').onclick=()=>{$('dialog').hidden=true;editingId=null};
+$('dialog').onclick=event=>{if(event.target===$('dialog')){$('dialog').hidden=true;editingId=null}};
+$('dialogSave').onclick=async()=>{
+const next=$('editText').value.trim();if(!editingId||!next)return;
+const button=$('dialogSave');button.disabled=true;
+try{await updateDoc(doc(db,'feedbackThreads',user.uid,'messages',editingId),{text:next,editedAt:serverTimestamp()});$('dialog').hidden=true;editingId=null;toast(t('updated'))}
+catch(error){console.error(error);toast(t('deleteError'))}finally{button.disabled=false}
+};
+async function deleteMessage(messageId){
+const overlay=document.createElement('div');overlay.id='confirmDialog';const card=document.createElement('section');card.className='dialog-card';const heading=document.createElement('h2');heading.textContent=t('deleteTitle');const actions=document.createElement('div');actions.className='dialog-actions';const cancel=document.createElement('button');cancel.type='button';cancel.className='quiet';cancel.textContent=t('cancel');const remove=document.createElement('button');remove.type='button';remove.className='primary';remove.textContent=t('delete');actions.append(cancel,remove);card.append(heading,actions);overlay.append(card);document.body.append(overlay);
+const close=()=>overlay.remove();cancel.onclick=close;overlay.onclick=event=>{if(event.target===overlay)close()};
+remove.onclick=async()=>{remove.disabled=true;try{await deleteDoc(doc(db,'feedbackThreads',user.uid,'messages',messageId));close();toast(t('deleted'))}catch(error){console.error(error);toast(t('deleteError'));remove.disabled=false}}
+}
+applyLanguage();
+onAuthStateChanged(auth,async currentUser=>{
+if(!currentUser){sessionStorage.next='msg.html';location.replace('login.html');return}
+try{
+user=currentUser;const profile=await getDoc(doc(db,'users',user.uid));
+if(!profile.exists()||!profile.data().username){sessionStorage.next='msg.html';location.replace('login.html');return}
+threadRef=doc(db,'feedbackThreads',user.uid);
+unsubThread=onSnapshot(threadRef,snapshot=>{threadData=snapshot.exists()?snapshot.data():{sentInCycle:0,cycle:1,frozen:false};renderState()},error=>{console.error(error);showStatus(t('failed'),true)});
+unsubMessages=onSnapshot(query(collection(db,'feedbackThreads',user.uid,'messages'),orderBy('createdAt','asc')),snapshot=>renderMessages(snapshot.docs.map(item=>({id:item.id,...item.data()}))),error=>{console.error(error);$('loading').textContent=t('failed')})
+}catch(error){console.error(error);showStatus(t('failed'),true)}
+});
+</script>
+</body>
+</html>
