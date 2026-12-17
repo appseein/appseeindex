@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account & Data Deletion - Thanjavur Vetri App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        html[lang="ta"] body, html[lang="ta"] button, html[lang="ta"] input, html[lang="ta"] select, html[lang="ta"] textarea { font-family: 'Poppins','Noto Sans Tamil',sans-serif; }
+        html[lang="ta"] body * { letter-spacing: 0 !important; }
+        html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3 { line-height: 1.45 !important; overflow-wrap: anywhere; }
+        html[lang="ta"] p, html[lang="ta"] label, html[lang="ta"] li { line-height: 1.6; }
+        html[lang="ta"] header h1 { font-size: 13px !important; }
+        html[lang="ta"] header p { font-size: 9px !important; line-height: 1.4; }
+        header > div:first-child { min-width: 0; flex: 1; }
+        header > div:last-child { flex-shrink: 0; margin-left: 8px; white-space: nowrap; }
+    </style>
+    <script>document.documentElement.lang=localStorage.getItem('tvk_lang')||'en';document.addEventListener('click',e=>{const b=e.target.closest('#lang-en,#lang-ta');if(b)document.documentElement.lang=b.id.slice(5);});</script>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-500 selection:text-white">
+
+<!-- Header -->
+<header class="w-full px-6 py-4 flex justify-between items-center bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="flex items-center space-x-3">
+        <a href="setting.html" aria-label="Back" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-full flex items-center justify-center font-bold shadow-sm transition-transform hover:scale-105">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+        </a>
+        <div>
+            <h1 class="font-bold text-sm text-gray-900" data-en="Delete Account" data-ta="கணக்கை நீக்கு">Delete Account</h1>
+            <p class="text-[10px] text-gray-500 font-medium">Thanjavur Vetri App</p>
+        </div>
+    </div>
+
+    <div class="flex items-center bg-gray-100 p-1 rounded-full border border-gray-200">
+        <button onclick="switchLanguage('en')" id="lang-en" class="px-3 py-1 text-xs font-bold rounded-full transition-all bg-red-600 text-white shadow-sm">EN</button>
+        <button onclick="switchLanguage('ta')" id="lang-ta" class="px-3 py-1 text-xs font-bold rounded-full transition-all text-gray-700 hover:text-red-600">தமிழ்</button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-grow px-4 sm:px-6 py-8 max-w-3xl mx-auto w-full">
+    <div class="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6 text-gray-700 text-xs sm:text-sm leading-relaxed">
+
+        <div class="border-b border-gray-100 pb-4">
+            <h2 class="text-xl font-extrabold text-gray-900" data-en="Account & Data Deletion" data-ta="கணக்கு & தரவு நீக்கம்">Account & Data Deletion</h2>
+            <p class="text-xs text-gray-500 mt-1" data-en="Thanjavur Vetri App, developed by appsee.in" data-ta="தஞ்சாவூர் வெற்றி செயலி, appsee.in ஆல் உருவாக்கப்பட்டது">Thanjavur Vetri App, developed by appsee.in</p>
+        </div>
+
+        <div class="space-y-4">
+            <p data-en="You can request deletion of your Thanjavur Vetri App account and your personal data at any time. You can also ask us to remove only some of your data." data-ta="உங்கள் தஞ்சாவூர் வெற்றி செயலி கணக்கையும் தனிப்பட்ட தரவையும் எப்போது வேண்டுமானாலும் நீக்குமாறு கோரலாம். உங்கள் தரவின் ஒரு பகுதியை மட்டும் நீக்குமாறும் கேட்கலாம்.">
+                You can request deletion of your Thanjavur Vetri App account and your personal data at any time. You can also ask us to remove only some of your data.
+            </p>
+
+            <h3 class="font-bold text-gray-900 text-sm pt-2" data-en="How to request deletion" data-ta="நீக்கக் கோருவது எப்படி">How to request deletion</h3>
+            <ol class="list-decimal pl-5 space-y-1 text-gray-600">
+                <li data-en="Enter the email address or mobile number you registered with, in the form below." data-ta="கீழே உள்ள படிவத்தில் நீங்கள் பதிவு செய்த மின்னஞ்சல் முகவரி அல்லது கைப்பேசி எண்ணை உள்ளிடவும்.">Enter the email address or mobile number you registered with, in the form below.</li>
+                <li data-en="Choose whether you want your whole account deleted or only some data removed." data-ta="முழு கணக்கையும் நீக்க வேண்டுமா அல்லது சில தரவை மட்டும் நீக்க வேண்டுமா என்பதைத் தேர்வு செய்யவும்.">Choose whether you want your whole account deleted or only some data removed.</li>
+                <li data-en="Tap “Send deletion request”. Your email app opens with a ready message addressed to us. Send it." data-ta="“நீக்கக் கோரிக்கையை அனுப்பு” என்பதைத் தொடவும். எங்களுக்கான தயார் செய்யப்பட்ட செய்தியுடன் உங்கள் மின்னஞ்சல் செயலி திறக்கும். அதை அனுப்பவும்.">Tap “Send deletion request”. Your email app opens with a ready message addressed to us. Send it.</li>
+                <li data-en="We verify the request and process it within 7 business days." data-ta="கோரிக்கையைச் சரிபார்த்து, 7 வணிக நாட்களுக்குள் செயல்படுத்துவோம்.">We verify the request and process it within 7 business days.</li>
+            </ol>
+
+            <!-- Request form -->
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
+                <div>
+                    <label for="contact" class="block text-xs font-bold text-gray-900 mb-1" data-en="Registered email or mobile number" data-ta="பதிவு செய்த மின்னஞ்சல் அல்லது கைப்பேசி எண்">Registered email or mobile number</label>
+                    <input id="contact" type="text" autocomplete="email" data-ph-en="you@example.com or 9876543210" data-ph-ta="you@example.com அல்லது 9876543210" placeholder="you@example.com or 9876543210"
+                           class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                </div>
+
+                <fieldset class="space-y-2">
+                    <legend class="text-xs font-bold text-gray-900 mb-1" data-en="What should we delete?" data-ta="எதை நீக்க வேண்டும்?">What should we delete?</legend>
+                    <label class="flex items-start space-x-2 cursor-pointer">
+                        <input type="radio" name="scope" value="full" checked class="mt-0.5 accent-red-600">
+                        <span data-en="My entire account and all associated personal data" data-ta="எனது முழு கணக்கு மற்றும் தொடர்புடைய அனைத்து தனிப்பட்ட தரவு">My entire account and all associated personal data</span>
+                    </label>
+                    <label class="flex items-start space-x-2 cursor-pointer">
+                        <input type="radio" name="scope" value="partial" class="mt-0.5 accent-red-600">
+                        <span data-en="Only some of my data (describe below)" data-ta="எனது தரவின் ஒரு பகுதி மட்டும் (கீழே விவரிக்கவும்)">Only some of my data (describe below)</span>
+                    </label>
+                </fieldset>
+
+                <div>
+                    <label for="details" class="block text-xs font-bold text-gray-900 mb-1" data-en="Details (optional)" data-ta="விவரங்கள் (விருப்பத்திற்குரியது)">Details (optional)</label>
+                    <textarea id="details" rows="3" data-ph-en="For example: delete my complaint photos and videos" data-ph-ta="எடுத்துக்காட்டு: எனது புகார் புகைப்படங்கள் மற்றும் வீடியோக்களை நீக்கவும்" placeholder="For example: delete my complaint photos and videos"
+                              class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
+                </div>
+
+                <p id="form-error" class="text-xs text-red-600 font-semibold hidden" role="alert"
+                   data-en="Please enter your registered email or mobile number." data-ta="பதிவு செய்த மின்னஞ்சல் அல்லது கைப்பேசி எண்ணை உள்ளிடவும்.">Please enter your registered email or mobile number.</p>
+
+                <button id="send-btn" type="button" class="w-full flex items-center justify-center space-x-2 bg-red-600 hover:bg-red-700 text-white text-sm font-bold py-3 rounded-xl shadow-sm transition-colors">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span data-en="Send deletion request" data-ta="நீக்கக் கோரிக்கையை அனுப்பு">Send deletion request</span>
+                </button>
+            </div>
+
+            <h3 class="font-bold text-gray-900 text-sm pt-2" data-en="What gets deleted" data-ta="என்ன நீக்கப்படும்">What gets deleted</h3>
+            <p data-en="When you ask for your whole account to be deleted, we remove your account and the personal data linked to it:" data-ta="முழு கணக்கையும் நீக்கக் கோரும்போது, உங்கள் கணக்கையும் அதனுடன் இணைந்த தனிப்பட்ட தரவையும் நீக்குகிறோம்:">
+                When you ask for your whole account to be deleted, we remove your account and the personal data linked to it:
+            </p>
+            <ul class="list-disc pl-5 space-y-1 text-gray-600">
+                <li data-en="Profile details: name, email address, mobile number, residential address and landmarks." data-ta="சுயவிவர விவரங்கள்: பெயர், மின்னஞ்சல் முகவரி, கைப்பேசி எண், குடியிருப்பு முகவரி மற்றும் அடையாளக் குறிப்புகள்.">Profile details: name, email address, mobile number, residential address and landmarks.</li>
+                <li data-en="Complaints and grievances you submitted, and the photos, videos and links attached to them." data-ta="நீங்கள் சமர்ப்பித்த புகார்கள், குறைகள் மற்றும் அவற்றுடன் இணைக்கப்பட்ட புகைப்படங்கள், வீடியோக்கள், இணைப்புகள்.">Complaints and grievances you submitted, and the photos, videos and links attached to them.</li>
+                <li data-en="Your poll votes and feedback notes." data-ta="உங்கள் கருத்துக்கணிப்பு வாக்குகள் மற்றும் கருத்து குறிப்புகள்.">Your poll votes and feedback notes.</li>
+                <li data-en="Your sign-in credentials stored with Google Firebase Authentication." data-ta="கூகுள் ஃபயர்பேஸ் அங்கீகாரத்தில் சேமிக்கப்பட்ட உங்கள் உள்நுழைவுச் சான்றுகள்.">Your sign-in credentials stored with Google Firebase Authentication.</li>
+            </ul>
+            <p data-en="Deletion is permanent. Once your account is deleted we cannot recover it, and you will need to register again to use the app." data-ta="நீக்கம் நிரந்தரமானது. கணக்கு நீக்கப்பட்டவுடன் அதை மீட்டெடுக்க முடியாது; செயலியைப் பயன்படுத்த மீண்டும் பதிவு செய்ய வேண்டும்.">
+                Deletion is permanent. Once your account is deleted we cannot recover it, and you will need to register again to use the app.
+            </p>
+
+            <h3 class="font-bold text-gray-900 text-sm pt-2" data-en="Prefer to email us directly?" data-ta="நேரடியாக மின்னஞ்சல் அனுப்ப விரும்புகிறீர்களா?">Prefer to email us directly?</h3>
+            <p data-en="Write to the address below from the email you registered with, or include your registered mobile number." data-ta="கீழே உள்ள முகவரிக்கு நீங்கள் பதிவு செய்த மின்னஞ்சலில் இருந்து எழுதவும், அல்லது பதிவு செய்த கைப்பேசி எண்ணைச் சேர்க்கவும்.">
+                Write to the address below from the email you registered with, or include your registered mobile number.
+            </p>
+            <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-1 text-xs">
+                <p><strong class="text-gray-900">App Support Email:</strong> <a href="mailto:appseeapps@gmail.com" class="underline text-red-600">appseeapps@gmail.com</a></p>
+                <p><strong class="text-gray-900">Privacy Policy:</strong> <a href="policy.html" class="underline text-red-600">policy.html</a></p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-4 text-center border-t border-gray-200 bg-white text-xs text-gray-500">
+    <p data-en="© 2026 Thanjavur Vetri Constituency. All Rights Reserved." data-ta="© 2026 தஞ்சாவூர் தொகுதி. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">
+        © 2026 Thanjavur Vetri Constituency. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+    let currentLang = localStorage.getItem('tvk_lang') || 'en';
+
+    window.addEventListener('DOMContentLoaded', () => {
+        switchLanguage(currentLang, false);
+    });
+
+    window.switchLanguage = function(lang, save = true) {
+        currentLang = lang;
+        if (save) {
+            localStorage.setItem('tvk_lang', lang);
+        }
+        const btnEn = document.getElementById('lang-en');
+        const btnTa = document.getElementById('lang-ta');
+
+        if (lang === 'ta') {
+            btnTa.className = "px-3 py-1 text-xs font-bold rounded-full bg-red-600 text-white shadow-sm";
+            btnEn.className = "px-3 py-1 text-xs font-bold rounded-full text-gray-700 hover:text-red-600";
+        } else {
+            btnEn.className = "px-3 py-1 text-xs font-bold rounded-full bg-red-600 text-white shadow-sm";
+            btnTa.className = "px-3 py-1 text-xs font-bold rounded-full text-gray-700 hover:text-red-600";
+        }
+
+        document.querySelectorAll('[data-en]').forEach(el => {
+            const val = el.getAttribute('data-' + lang);
+            if (val) el.innerText = val;
+        });
+        document.querySelectorAll('[data-ph-en]').forEach(el => {
+            el.placeholder = el.getAttribute('data-ph-' + lang) || el.getAttribute('data-ph-en');
+        });
+    }
+
+    document.getElementById('send-btn').addEventListener('click', () => {
+        const contact = document.getElementById('contact').value.trim();
+        const error = document.getElementById('form-error');
+        if (!contact) {
+            error.classList.remove('hidden');
+            document.getElementById('contact').focus();
+            return;
+        }
+        error.classList.add('hidden');
+
+        const full = document.querySelector('input[name="scope"]:checked').value === 'full';
+        const details = document.getElementById('details').value.trim();
+
+        const subject = 'Account Deletion Request - Thanjavur Vetri App';
+        const lines = [
+            'Hello,',
+            '',
+            full
+                ? 'Please delete my Thanjavur Vetri App account and all associated personal data.'
+                : 'Please remove some of my personal data from the Thanjavur Vetri App.',
+            '',
+            'Registered email / mobile number: ' + contact
+        ];
+        if (details) lines.push('', 'Details: ' + details);
+        lines.push('', 'Thank you.');
+
+        window.location.href = 'mailto:appseeapps@gmail.com'
+            + '?subject=' + encodeURIComponent(subject)
+            + '&body=' + encodeURIComponent(lines.join('\n'));
+    });
+</script>
+</body>
+</html>
